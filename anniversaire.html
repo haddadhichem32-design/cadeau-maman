@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Ibtissem ❤️</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Georgia,serif;
+  background:#fff7f5;
+  color:#704b50;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+header {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:30px 20px;
+  background:
+    radial-gradient(circle at top,#ffe2e7,transparent 65%),
+    #fff7f5;
+}
+
+.flower {
+  font-size:65px;
+  animation:float 3s ease-in-out infinite;
+}
+
+h1 {
+  font-size:clamp(38px,8vw,65px);
+  font-weight:normal;
+  margin:20px 0;
+  color:#ad6577;
+}
+
+.subtitle {
+  font-size:19px;
+  line-height:1.8;
+  max-width:550px;
+}
+
+button {
+  margin-top:30px;
+  padding:16px 30px;
+  border:1px solid #c78695;
+  border-radius:40px;
+  background:#c78695;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover {
+  background:#a85e72;
+  transform:scale(1.05);
+}
+
+section { padding:75px 22px; }
+
+h2 {
+  font-size:32px;
+  color:#ad6577;
+  font-weight:normal;
+}
+
+.photo {
+  margin:35px auto;
+}
+
+.photo img {
+  width:260px;
+  height:320px;
+  object-fit:cover;
+  border-radius:20px;
+  border:5px solid white;
+  box-shadow:0 8px 30px #dcaab055;
+}
+
+.card {
+  max-width:700px;
+  margin:30px auto;
+  padding:35px;
+  background:white;
+  border-radius:20px;
+  box-shadow:0 8px 35px #dcaab033;
+  line-height:2;
+  font-size:18px;
+}
+
+#message {
+  display:none;
+  animation:appear 1s ease;
+}
+
+footer {
+  padding:35px;
+  background:#f9e5e8;
+  line-height:2;
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-12px); }
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.petal {
+  position:fixed;
+  top:-30px;
+  pointer-events:none;
+  animation:fall linear forwards;
+  z-index:5;
+}
+
+@keyframes fall {
+  to {
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="flower">🌷</div>
+
+  <p>UNE PETITE SURPRISE POUR TOI</p>
+
+  <h1>Joyeux anniversaire<br>Maman ❤️</h1>
+
+  <p class="subtitle">
+    Aujourd'hui c'est ton anniv, et j'ai pas d'oseille
+    alors je t'offre mon temps pour créer ce site
+    (le temps c'est de l'argent).
+  </p>
+
+  <button onclick="openMessage()">
+    Ouvrir ta surprise ✨
+  </button>
+</header>
+
+<section>
+
+  <h2>Un petit message quand même...</h2>
+
+  <!-- PHOTO DE MAMAN -->
+  <div class="photo">
+    <img src="maman.jpg" alt="Photo de maman">
+    <p>Un souvenir précieux ❤️</p>
+  </div>
+
+  <div class="card">
+    Maman,<br><br>
+
+    Je ne passe peut-être pas assez de temps avec toi,
+    et je vois que ça t'affecte, je suis désolé pour ça.<br><br>
+
+    Merci pour tout ce que tu fais, même si tu veux rien
+    m'acheter, je suis pas un pourri gâté et je vois tes
+    actes comme me faire à manger comme à un roi par exemple.<br><br>
+
+    Tu mérites le bonheur, profite d'aujourd'hui,
+    car moi je profiterai ce soir au resto que tu paieras. 😋
+  </div>
+
+  <div id="message">
+    <h2>Un dernier petit mot 💌</h2>
+
+    <div class="card">
+      Je t'aime très fort, maman.<br><br>
+
+      J'espère que cette nouvelle année
+      t'apportera plein de bonheur,
+      de beaux souvenirs et de belles surprises.<br><br>
+
+      <strong>Bon anniversaire ! ❤️</strong>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  Fait par Hamza HADDAD 🥊<br>
+  Fait spécifiquement pour Ibtissem HAMMOUTI,
+  la mère du futur champion incontesté
+</footer>
+
+<script>
+function openMessage() {
+  const message = document.getElementById("message");
+  message.style.display = "block";
+  message.scrollIntoView({behavior:"smooth"});
+
+  for(let i=0; i<25; i++) {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.textContent = ["🌸","🌷","💗","🌺"][
+      Math.floor(Math.random()*4)
+    ];
+    petal.style.left = Math.random()*100+"vw";
+    petal.style.animationDuration = (3+Math.random()*4)+"s";
+    document.body.appendChild(petal);
+
+    setTimeout(()=>petal.remove(),7000);
+  }
+}
+</script>
+
+</body>
+</html>
